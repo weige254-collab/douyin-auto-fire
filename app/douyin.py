@@ -150,11 +150,34 @@ class DouyinChat:
                 raise last_error
             await self.page.wait_for_timeout(500)
 
+    
     async def _chat_open_error(self, name: str) -> PageOperationError | None:
+        composer_visible = await self._composer_visible()
+
+        if not composer_visible:
+            return PageOperationError("聊天输入框未打开")
+
         for selector in CHAT_PANEL_MARKERS:
-            locator = self.page.locator(selector).filter(has_text=name).first
-            if await locator.count():
-                return None
+            locators = self.page.locator(selector)
+
+            for index in range(await locators.count()):
+                locator = locators.nth(index)
+
+                try:
+                    if not await locator.is_visible():
+                        continue
+
+                    text = (await locator.inner_text()).strip()
+
+                    if text == name.strip():
+                        return None
+
+                except Exception:
+                    continue
+
+        return PageOperationError(
+            "无法精确确认目标好友聊天窗口，停止发送"
+        )
 
         composer_visible = await self._composer_visible()
         if composer_visible:
