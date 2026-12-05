@@ -137,7 +137,14 @@ async def run(dry_run: bool = False, env_file: str | None = None) -> int:
     await _notify_dingtalk(settings, task.task_id, dry_run, results, screenshots)
     succeeded = sum(result.status == "success" for result in results)
     failed = sum(result.status == "failed" for result in results)
-    LOGGER.info("执行结束: 成功 %d，失败 %d", succeeded, failed)
+    total_sent = sum(result.sent for result in results)
+    LOGGER.info(
+        "执行结束: 好友处理成功 %d，失败 %d，发送程序确认 %d 条，模拟模式 %s",
+        succeeded,
+        failed,
+        total_sent,
+        dry_run,
+    )
     if fatal_error is not None:
         raise fatal_error
     return 1 if failed else 0
