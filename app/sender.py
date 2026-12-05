@@ -255,9 +255,10 @@ async def _confirm_outgoing_message(
                 if (!message) return false;
                 const content = message.querySelector('[data-e2e="msg-item-content"]') || message;
                 const isNewMessage =
-                    message.getAttribute('data-douyin-sender-anchor') !== anchor ||
+                    message.getAttribute('data-douyin-sender-anchor') !== anchor &&
                     content.innerHTML !== previousContent;
                 if (!isNewMessage) return false;
+
                 if (expectedText) {
                     const normalize = value => (value || '').replace(/[\\s\\u200B\\u200C\\u200D\\uFEFF]+/g, ' ').trim();
                     return normalize(content.innerText).includes(normalize(expectedText));
