@@ -27,9 +27,6 @@ CHAT_PANEL_MARKERS = (
     '[class*="RightPanelHeader"]',
     '[class*="chatHeader"]',
     '[class*="ChatHeader"]',
-    '[class*="messageContent"]',
-    '[class*="chatContent"]',
-    '[class*="MessagePanel"]',
 )
 MESSAGE_INPUTS = (
     '[data-contents="true"]',
